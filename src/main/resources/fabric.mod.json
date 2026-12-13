@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "compasstracker",
+	"version": "${version}",
+	"name": "Compass Tracker",
+	"description": "Crouch + right click a compass to open a menu and track any player in your dimension, at any distance, with a glowing light beam on their location.",
+	"authors": [
+		"You"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.compasstracker.CompassTrackerMod"
+		],
+		"client": [
+			"com.compasstracker.client.CompassTrackerClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
