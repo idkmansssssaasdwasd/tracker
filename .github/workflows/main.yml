@@ -21,7 +21,16 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        # Retries because Maven Central sometimes answers 429 (Too Many Requests) to CI runners.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if ./gradlew build; then
+              exit 0
+            fi
+            echo "Build attempt $attempt failed, retrying in $((attempt * 30)) seconds..."
+            sleep $((attempt * 30))
+          done
+          exit 1
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
